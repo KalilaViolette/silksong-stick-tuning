@@ -49,6 +49,12 @@ namespace SilksongStickTuning
 
         private ConfigEntry<bool> modEnabled;
         private ConfigEntry<Preset> preset;
+        // Where the settings page lives. The buttons only ever use this address, never one read from a file.
+        private const string SettingsPageAddress = "https://kalilaviolette.github.io/silksong-stick-tuning/";
+
+        private ConfigEntry<string> settingsPage;
+        private string pageResult = "";
+        private float pageResultTime = -100f;
         private ConfigEntry<string> pasteSettings;
         private ConfigEntry<bool> showReadout;
         private ConfigEntry<bool> logDetails;
@@ -370,6 +376,8 @@ namespace SilksongStickTuning
                 "Turn the whole mod on or off. Off puts every value back to the game's own.", ref order);
             preset = Bind(GeneralSection, "Preset", Preset.Custom,
                 "Sets every setting below in one go. Vanilla is the game's own values, so the mod changes nothing. SnapbackGuardOnly is the game with the snapback guard on. ForgivingVanilla keeps the game's rule and the shape of its zones, with Up and Down lowered on both sticks so they're easier to reach, and the same memory, buffers and guard as MostForgiving. EasierDownAttacks adds the Angle rule with a wider down zone, a lighter push, a short direction memory and a longer attack buffer. MostForgiving goes further on all of those and adds Facing Memory and a longer jump buffer. Change any setting by hand and this shows Custom.", ref order);
+            settingsPage = Bind(GeneralSection, "Settings Page", SettingsPageAddress,
+                "Opens the settings page in your browser, or copies its address. The page has every setting next to a picture of the stick that changes as you move them, and its Copy config button makes what Paste Settings reads. In an editor that shows a text box here and no buttons, the address is in the box.", ref order, DrawSettingsPage);
             pasteSettings = Bind(GeneralSection, "Paste Settings", "",
                 "Press the button to take settings from the clipboard and apply them right away. It reads a whole config from the settings page's Copy config button, or a link from its Copy link button. Enabled, Show Stick Readout and Log Details are left as they are. In an editor that shows a text box here and no button, paste a link into the box.", ref order, DrawPasteSettings);
             showReadout = Bind(GeneralSection, "Show Stick Readout", false,
@@ -499,6 +507,31 @@ namespace SilksongStickTuning
                     gap = true;
             }
             return name.ToString();
+        }
+
+        // The Configuration Manager draws this in the Settings Page row. Unity opens the address in whatever browser
+        // the computer uses, so nothing is started from here.
+        private static void DrawSettingsPage(ConfigEntryBase entry)
+        {
+            StickTuningPlugin plugin = instance;
+            if (plugin == null)
+                return;
+
+            if (GUILayout.Button("Open in browser", GUILayout.ExpandWidth(false)))
+            {
+                Application.OpenURL(SettingsPageAddress);
+                plugin.pageResult = "Opened in your browser.";
+                plugin.pageResultTime = Time.unscaledTime;
+            }
+            if (GUILayout.Button("Copy link", GUILayout.ExpandWidth(false)))
+            {
+                GUIUtility.systemCopyBuffer = SettingsPageAddress;
+                plugin.pageResult = "Link copied.";
+                plugin.pageResultTime = Time.unscaledTime;
+            }
+
+            bool recent = Time.unscaledTime - plugin.pageResultTime < 4f;
+            GUILayout.Label(recent ? plugin.pageResult : "", GUILayout.ExpandWidth(true));
         }
 
         // The Configuration Manager draws this in the Paste Settings row. Its text boxes hold one line and a config

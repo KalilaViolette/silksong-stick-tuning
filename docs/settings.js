@@ -33,6 +33,13 @@ window.STICK_TUNING_SETTINGS = {
           "default": "Custom"
         },
         {
+          "id": "1-settings-page",
+          "key": "Settings Page",
+          "description": "Opens the settings page in your browser, or copies its address. The page has every setting next to a picture of the stick that changes as you move them, and its Copy config button makes what Paste Settings reads. In an editor that shows a text box here and no buttons, the address is in the box.",
+          "type": "text",
+          "default": "https://kalilaviolette.github.io/silksong-stick-tuning/"
+        },
+        {
           "id": "1-paste-settings",
           "key": "Paste Settings",
           "description": "Press the button to take settings from the clipboard and apply them right away. It reads a whole config from the settings page's Copy config button, or a link from its Copy link button. Enabled, Show Stick Readout and Log Details are left as they are. In an editor that shows a text box here and no button, paste a link into the box.",

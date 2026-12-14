@@ -68,9 +68,11 @@ def main():
             setting.update(type='enum', enumType=enum.group(1), values=enums[enum.group(1)], default=enum.group(2))
         elif default.strip() in ('true', 'false'):
             setting.update(type='bool', default=default.strip() == 'true')
-        elif default.strip().startswith('"'):
-            # A row the mod draws for itself, like the Paste Settings button. The page leaves it out and the config keeps its line.
-            setting.update(type='text', default=text_of(default.strip()))
+        elif default.strip().startswith('"') or re.fullmatch(r'[A-Za-z_]\w*', default.strip()):
+            # A row the mod draws for itself, like the Paste Settings button. The page leaves it out and the config keeps
+            # its line. The text is written in place or kept in a named constant.
+            written = default.strip()
+            setting.update(type='text', default=text_of(written) if written.startswith('"') else const(written))
         else:
             if not lowest:
                 sys.exit(key + ' is a number with no range')

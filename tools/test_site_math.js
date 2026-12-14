@@ -124,6 +124,8 @@ check('every id the arithmetic reads is a setting', ['2-inner-dead-zone', '2-out
   '7-guard-time', '7-guard-tilt', '7-guard-up-and-down', '1-enabled', '1-preset'].every(function (id) { return id in game; }));
 
 check('the Paste Settings row is written as an empty text setting', M.buildConfig(data, game).indexOf('# Setting type: String\r\n# Default value: \r\nPaste Settings = \r\n') > 0);
+check('the Settings Page row keeps its address in the config', /\r\n# Default value: https:\/\/\S+\r\nSettings Page = https:\/\/\S+\r\n/.test(M.buildConfig(data, game)));
+check('a link can\'t change the Settings Page address', M.fromHash(data, '#1-settings-page=https%3A%2F%2Fexample.com')['1-settings-page'] === game['1-settings-page']);
 check('a link can\'t put anything in Paste Settings', M.fromHash(data, '#1-paste-settings=hello')['1-paste-settings'] === '' && M.toHash(data, game) === '');
 
 // The config, against one the mod wrote. The first line carries the version and the Preset lines were reworded

@@ -45,6 +45,7 @@ The Images tab has a picture for each group.
 [*]Attack direction. Go by the thresholds like the game does, or by the angle the stick points at, with the angle and the tilt it takes. "Direction Memory" keeps up or down counting for a moment after the stick has left it, and "Facing Memory" does the same for left and right.
 [*]Button buffers. How long the game holds on to an attack, jump, double jump, dash, tool or Clawline press that came too early. "Attack Without Holding" lets a kept attack come out after you've let go of the button.
 [*]Snapback guard. For a moment after the stick leaves a side, the other side is ignored unless it's pushed most of the way over. A real turn goes straight through.
+[*]"Settings Page" has buttons that open the settings page in your browser or copy its link.
 [*]"Paste Settings" is a button that takes settings from the clipboard and applies them while the game runs. It reads a config or a link copied from the settings page.
 [*]"Show Stick Readout" puts what the game sees from the stick in the corner of the screen, for tuning the rest.
 [/list]

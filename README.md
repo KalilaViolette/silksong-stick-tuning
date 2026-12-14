@@ -31,6 +31,7 @@ Change any setting by hand and it shows `Custom`.
 General
 
 - `Enabled`. Off puts every value back to the game's.
+- `Settings Page`. Buttons in the Configuration Manager that open the settings page in your browser or copy its address.
 - `Paste Settings`. A button in the Configuration Manager that takes settings from the clipboard and applies them while the game runs. It reads a whole config or a link copied from the settings page, and leaves the three other General settings as they are.
 - `Show Stick Readout`. Shows in the corner where the stick points, how far it's tilted, which directions count as held, where an attack would go, and what the guard is doing. For tuning the rest.
 - `Log Details`. Writes a line to the BepInEx log each time an attack press that came too early is kept, goes off or runs out. Only for tracking down a problem.
