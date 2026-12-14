@@ -12,7 +12,6 @@ Settings for how Silksong reads the analog stick. It makes down attacks and pogo
 [/list]
 
 [img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229317-2132909910.png[/img]
-
 [size=4][b]Presets[/b][/size]
 
 "Preset" at the top of the settings sets everything in one go.
@@ -28,7 +27,6 @@ Settings for how Silksong reads the analog stick. It makes down attacks and pogo
 Change any setting by hand and it shows "Custom".
 
 [img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229317-167900645.png[/img]
-
 [size=4][b]Install[/b][/size]
 
 Needs BepInEx 5. Extract the zip into "BepInEx\plugins" in your Silksong folder, so you end up with "BepInEx\plugins\SilksongStickTuning\SilksongStickTuning.dll".
@@ -51,14 +49,11 @@ The Images tab has a picture for each group.
 [/list]
 
 [img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229322-123496038.png[/img]
-
 [img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229323-822608412.png[/img]
-
 [size=4][b]Good to know[/b][/size]
 
 [list]
 [*]On the ground, down plus attack is still a side attack. That's the game's rule and the mod leaves it.
 [*]The d-pad and keyboard are left alone.
 [*]No hotkeys.
-[*]If a game update moves something the mod hooks, that part turns itself off and says so in the BepInEx log. The rest keeps working.
 [/list]
