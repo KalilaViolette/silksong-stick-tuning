@@ -60,6 +60,5 @@ The Images tab has a picture for each group.
 [*]On the ground, down plus attack is still a side attack. That's the game's rule and the mod leaves it.
 [*]The d-pad and keyboard are left alone.
 [*]No hotkeys.
-[*]Tested on the Sea of Sorrow update with a DualSense Edge through Steam Input. I haven't tried other controllers, the d-pad or the keyboard yet.
 [*]If a game update moves something the mod hooks, that part turns itself off and says so in the BepInEx log. The rest keeps working.
 [/list]

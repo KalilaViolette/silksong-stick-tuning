@@ -84,5 +84,4 @@ Each part hooks one piece of the game by name. If a piece is gone or doesn't loo
 ## Limits
 
 - Left stick only for the attack rules and the guard. The right stick has dead zone and threshold settings and nothing else.
-- Tried with a DualSense Edge through Steam Input. Other controllers, the d-pad and the keyboard haven't been tried yet.
 - The Angle rule and the guard read the stick before the dead zone. That reading comes from the kind of controller the game uses on PC. On any other kind the Angle rule falls back to the stick after the dead zone, and the guard may not do anything.
