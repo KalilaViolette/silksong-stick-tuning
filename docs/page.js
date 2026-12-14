@@ -502,9 +502,16 @@
       else return [mouse.spring.x * left * Math.cos(SPRING_SWING * t), mouse.spring.y * left * Math.cos(SPRING_SWING * t)];
     }
     if (pad) {
-      var first = view.stick === 'right' ? 2 : 0;
+      var across = 0, down = 1;
+      if (view.stick === 'right') {
+        across = 2;
+        down = 3;
+        // Firefox hands over a PlayStation controller the way Windows lists it, with the triggers in between,
+        // so the right stick's up and down is the sixth axis there.
+        if (pad.mapping !== 'standard' && /^054c-/i.test(pad.id) && pad.axes.length >= 6) down = 5;
+      }
       // A browser gives down as positive. The game and this page count up as positive.
-      return [clampAxis(pad.axes[first] || 0), clampAxis(-(pad.axes[first + 1] || 0))];
+      return [clampAxis(pad.axes[across] || 0), clampAxis(-(pad.axes[down] || 0))];
     }
     return [0, 0];
   }
@@ -561,7 +568,11 @@
     row.aside.textContent = aside ? ' ' + aside : '';
   }
 
-  function signed(v) { return (v < 0 ? '-' : '+') + Math.abs(v).toFixed(2); }
+  // A hair under zero still reads +0.00, the same as the mod's own readout.
+  function signed(v) {
+    var shown = Math.abs(v).toFixed(2);
+    return (v < 0 && shown !== '0.00' ? '-' : '+') + shown;
+  }
 
   function showReadout(rawX, rawY, result) {
     var tilt = Math.min(1, Math.sqrt(result.x * result.x + result.y * result.y));
@@ -595,7 +606,7 @@
 
   function showController(pad) {
     var text = pad
-      ? 'Controller: ' + pad.id.replace(/\s*\((?:STANDARD GAMEPAD\s*)?Vendor:.*\)\s*$/i, '').replace(/\s*\(STANDARD GAMEPAD\)\s*$/i, '')
+      ? 'Controller: ' + pad.id.replace(/\s*\((?:STANDARD GAMEPAD\s*)?Vendor:.*\)\s*$/i, '').replace(/\s*\(STANDARD GAMEPAD\)\s*$/i, '').replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, '')
       : 'No controller found. Press a button on it, or drag the stick.';
     if (text === controllerShown) return;
     controllerShown = text;
