@@ -1,5 +1,7 @@
 Settings for how Silksong reads the analog stick. It makes down attacks and pogos easier to land, stops Hornet turning around when the stick springs back, and lets a button press that came a little early still count. Everything starts on the game's own values, so nothing changes until you pick a preset or move a setting.
 
+[url=https://kalilaviolette.github.io/silksong-stick-tuning/]The settings page[/url] has every setting next to a picture of the stick that changes as you move them. Set things up there, press Copy config, and paste it into the game with one button.
+
 [size=4][b]What it fixes[/b][/size]
 
 [list]
@@ -31,7 +33,7 @@ Change any setting by hand and it shows "Custom".
 
 Needs BepInEx 5. Extract the zip into "BepInEx\plugins" in your Silksong folder, so you end up with "BepInEx\plugins\SilksongStickTuning\SilksongStickTuning.dll".
 
-The settings are easiest to change in game with the Configuration Manager, and they apply right away. The file is "BepInEx\config\silksong.sticktuning.cfg". It shows up after the first launch with the mod installed.
+The settings are easiest to change in game with the Configuration Manager, and they apply right away. F1 opens it. The file is "BepInEx\config\silksong.sticktuning.cfg". It shows up after the first launch with the mod installed.
 
 [size=4][b]Settings[/b][/size]
 
