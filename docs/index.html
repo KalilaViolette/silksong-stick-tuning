@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stick Tuning for Silksong</title>
+<meta name="description" content="Every setting from the Silksong Stick Tuning mod, with a picture of the stick that changes as you move them.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/Inter-Regular.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(fonts/Inter-Medium.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/Inter-SemiBold.woff2) format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #191919;
+  --raise: #212121;
+  --line: #303030;
+  --line-strong: #474747;
+  --text: #ededed;
+  --muted: #a6a6a6;
+  --up: #338ced;
+  --down: #e76624;
+  --walk: #00a888;
+  --guard: #e0b341;
+  --stick: clamp(240px, 36vh, 440px);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.5 Inter, "Segoe UI", system-ui, sans-serif;
+  font-feature-settings: "tnum", "calt";
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--up); outline-offset: 2px; }
+a { color: var(--text); text-underline-offset: 3px; }
+
+.page { max-width: 1240px; margin: 0 auto; padding: 36px 32px 64px; }
+
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.top h1 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+.lede { margin-top: 8px; max-width: 62ch; font-size: 16px; color: var(--muted); }
+.top a { white-space: nowrap; color: var(--muted); }
+.top a:hover { color: var(--text); }
+
+.layout { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 56px; align-items: start; }
+
+/* The stick and everything that moves with it. */
+.stage { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
+.switches { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; margin-bottom: 14px; }
+.switches .seg span { padding: 5px 10px; font-size: 13.5px; }
+.stick { position: relative; width: var(--stick); height: var(--stick); margin: 0 auto; }
+.stick canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#dot { touch-action: none; cursor: grab; }
+#dot.dragging { cursor: grabbing; }
+
+.facing { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 500; transition: color 0.4s; }
+.facing[hidden] { display: none; }
+.facing svg { width: 13px; height: 13px; fill: var(--walk); }
+.facing.right { flex-direction: row-reverse; }
+.facing.right svg { transform: rotate(180deg); }
+.facing.turned { color: var(--walk); transition: none; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.legend i.line { width: 20px; height: 0; border-radius: 0; border-top: 1.5px dashed rgba(255, 255, 255, 0.55); }
+.legend i.dots { border-top: 2px dotted rgba(255, 255, 255, 0.8); }
+
+.live { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+#controller { font-size: 13.5px; color: var(--muted); }
+.spring { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.readout { margin-top: 16px; display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; font-size: 14px; }
+.readout dt { color: var(--muted); }
+.readout dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.readout .aside { color: var(--muted); }
+#trace { display: block; width: 100%; height: 148px; margin-top: 16px; }
+.legend.under { justify-content: flex-start; margin-top: 6px; }
+.legend i.thin { border-top: 1px solid #8a8a8a; }
+.legend i.bright { border-top: 2px solid var(--text); }
+.legend i.thrown { border-top: 3px solid var(--guard); }
+.legend i.kept { background: rgba(0, 168, 136, 0.4); }
+.spring[hidden] { display: none; }
+
+/* Settings. */
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.toolbar label { font-weight: 500; }
+.toolbar select { height: 36px; padding: 0 10px; background: var(--raise); border: 1px solid var(--line-strong); border-radius: 6px; }
+.toolbar .gap { flex: 1; }
+.button { height: 36px; padding: 0 16px; border-radius: 6px; border: 1px solid var(--line-strong); background: transparent; font-weight: 500; cursor: pointer; }
+.button:hover { border-color: var(--muted); }
+.button.main { background: var(--text); border-color: var(--text); color: #191919; }
+.button.main:hover { background: #fff; border-color: #fff; }
+#status { min-height: 22px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.off-note { margin-top: 6px; padding: 10px 14px; border-left: 3px solid var(--guard); background: var(--raise); font-size: 14px; }
+
+.group { padding: 26px 0 8px; border-bottom: 1px solid var(--line); }
+.group h2 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+.group .note { font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+.row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; }
+.row .name label, .row .name span { font-weight: 500; }
+.reset { display: block; margin-top: 2px; padding: 0; border: 0; background: none; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.reset:hover { color: var(--text); }
+.reset[hidden] { display: block; visibility: hidden; }
+.control { display: flex; align-items: center; gap: 12px; min-height: 32px; }
+.desc { margin-top: 6px; max-width: 64ch; font-size: 13.5px; color: var(--muted); }
+.idle { margin-top: 4px; font-size: 13.5px; color: var(--guard); }
+
+.slider { position: relative; flex: 1; min-width: 120px; height: 28px; }
+.slider input { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; }
+.slider input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
+.slider input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 0; border-radius: 50%; background: var(--text); }
+.slider input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); }
+.slider .tick { position: absolute; top: 20px; width: 2px; height: 7px; margin-left: -1px; background: var(--muted); pointer-events: none; }
+.number { width: 68px; height: 32px; padding: 0 8px; text-align: right; background: var(--raise); border: 1px solid var(--line-strong); border-radius: 6px; -moz-appearance: textfield; }
+.number::-webkit-outer-spin-button, .number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.unit { width: 52px; font-size: 13px; color: var(--muted); }
+
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 5px 13px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.seg label + label span { border-left: 1px solid var(--line-strong); }
+.seg input:checked + span { background: var(--text); color: #191919; }
+.seg input:focus-visible + span { outline: 2px solid var(--up); outline-offset: -2px; }
+.seg input:disabled + span { opacity: 0.4; cursor: default; }
+
+.check { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+.check input { width: 17px; height: 17px; margin: 0; accent-color: var(--text); cursor: pointer; }
+
+.use { padding: 28px 0 0; }
+.use h2 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+.use h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 600; }
+.use ol { padding-left: 22px; max-width: 64ch; }
+.use li { margin: 4px 0; }
+.use p { max-width: 64ch; margin-top: 10px; color: var(--muted); }
+.use details { margin-top: 16px; }
+.use summary { cursor: pointer; font-weight: 500; }
+.use pre { margin: 12px 0 0; padding: 16px; max-height: 420px; overflow: auto; background: var(--raise); border: 1px solid var(--line); border-radius: 6px; font: 12.5px/1.5 Consolas, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; }
+.path { font-weight: 500; overflow-wrap: anywhere; }
+
+.foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 78ch; font-size: 13.5px; color: var(--muted); }
+.foot p + p { margin-top: 8px; }
+
+@media (max-width: 980px) {
+  :root { --stick: clamp(180px, 36vh, 300px); }
+  .page { padding: 24px 18px 48px; }
+  .top { display: block; }
+  .top a { display: inline-block; margin-top: 10px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .stage { position: static; max-height: none; overflow: visible; }
+  .picture { position: sticky; top: 0; z-index: 3; padding: 10px 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .toolbar { position: static; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .reset[hidden] { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>Stick Tuning</h1>
+      <p class="lede">Every setting from the Silksong mod, with a picture of the stick that changes as you move them. Nothing here touches your game until you paste the config in.</p>
+    </div>
+    <a href="https://www.nexusmods.com/hollowknightsilksong/mods/1550">The mod on Nexus</a>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="The stick">
+      <div class="picture">
+        <div class="switches">
+          <div class="seg" role="radiogroup" aria-label="Which stick">
+            <label><input type="radio" name="view-stick" value="left" checked><span>Left stick</span></label>
+            <label><input type="radio" name="view-stick" value="right"><span>Right stick</span></label>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="What the picture shows">
+            <label><input type="radio" name="view-mode" value="attack" checked><span>Attack direction</span></label>
+            <label><input type="radio" name="view-mode" value="held"><span>Held directions</span></label>
+          </div>
+        </div>
+        <div class="stick">
+          <canvas id="zones" role="img" aria-label="The stick seen from above, colored by what the game does with each position"></canvas>
+          <canvas id="dot" aria-hidden="true"></canvas>
+        </div>
+        <p class="facing" id="facing"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7 12 1v12z"/></svg><span>Hornet faces left</span></p>
+        <ul class="legend" id="legend"></ul>
+      </div>
+
+      <div class="live">
+        <p id="controller"></p>
+        <label class="check spring" id="spring-row"><input type="checkbox" id="spring" checked><span>Spring back when the mouse lets go</span></label>
+        <canvas id="trace" role="img" aria-label="The stick over the last 2 seconds"></canvas>
+        <ul class="legend under">
+          <li><i class="line thin"></i>The stick</li>
+          <li><i class="line bright"></i>What the game gets</li>
+          <li><i class="line thrown"></i>Thrown away by the guard</li>
+          <li><i class="kept"></i>Kept by a memory setting</li>
+        </ul>
+        <dl class="readout" id="readout"></dl>
+      </div>
+    </section>
+
+    <section class="settings" aria-label="Settings">
+      <div class="toolbar">
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+        <span class="gap"></span>
+        <button class="button" id="copy-link" type="button">Copy link</button>
+        <button class="button main" id="copy-config" type="button">Copy config</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="off-note" id="off-note" hidden>Enabled is off, so the picture shows the game's own values.</p>
+
+      <div id="groups"></div>
+
+      <section class="use">
+        <h2>Using these settings in the game</h2>
+        <h3>While the game is running</h3>
+        <ol>
+          <li>Press Copy config.</li>
+          <li>In the game, press F1. That's the default key for the Configuration Manager.</li>
+          <li>Click Silksong Stick Tuning in the list to open its settings.</li>
+          <li>Press Paste from clipboard, in the Paste Settings row. The settings change right away.</li>
+        </ol>
+        <p>This needs version 1.1.0 of the mod or newer. Copy link works with the button too.</p>
+        <h3>With the game closed</h3>
+        <ol>
+          <li>Press Copy config.</li>
+          <li>Open <span class="path">BepInEx\config\silksong.sticktuning.cfg</span> in your Silksong folder with Notepad.</li>
+          <li>Select everything, paste, and save.</li>
+        </ol>
+        <p>The game only reads this file when it starts. The file shows up after the game has been launched once with the mod installed.</p>
+        <details>
+          <summary>Show the config</summary>
+          <pre id="config"></pre>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>A browser doesn't read a controller the same way the game does, and Steam Input isn't part of it here. The dot will be close to what Silksong sees, not identical. The zones come from the same numbers the mod uses.</p>
+    <p id="made-for"></p>
+  </footer>
+</div>
+
+<script src="settings.js"></script>
+<script src="stick-math.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

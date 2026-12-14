@@ -1,0 +1,62 @@
+Settings for how Silksong reads the analog stick. It makes down attacks and pogos easier to land, stops Hornet turning around when the stick springs back, and lets a button press that came a little early still count. Everything starts on the game's own values, so nothing changes until you pick a preset or move a setting.
+
+[size=4][b]What it fixes[/b][/size]
+
+[list]
+[*]Down attacks that come out sideways. The game wants the stick more than 30 degrees below level and pushed most of the way, 55% straight down and about 70% on a diagonal. A light diagonal while running gives a side attack.
+[*]A quick flick that doesn't count. The game reads the stick at the moment the swing starts, so a flick can be over by then.
+[*]Hornet facing the wrong way after you let go of the stick. The stick springs back past the middle for a moment, and one frame of that is enough for the game to turn her, or to send an attack or a dash the other way.
+[*]Attack presses that get dropped. Press attack a little early during a swing and the game only keeps it if you're still holding the button when the swing ends.
+[/list]
+
+[img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229317-2132909910.png[/img]
+
+[size=4][b]Presets[/b][/size]
+
+"Preset" at the top of the settings sets everything in one go.
+
+[list]
+[*]"Vanilla". The game's own values. The mod changes nothing.
+[*]"SnapbackGuardOnly". The game's values with the snapback guard on.
+[*]"ForgivingVanilla". The game's own rule and the shape of its zones, with Up and Down lowered on both sticks so they're easier to reach. The memory, buffers and guard are the same as MostForgiving.
+[*]"EasierDownAttacks". Attacks go by where the stick points, with a wider down zone, a lighter push, a short memory for a flick, a longer attack buffer, and the guard on.
+[*]"MostForgiving". Further on all of those. Attacks also face the way you just flicked, a tapped attack during a swing still comes out, and the jump buffer is longer. Mashing attack works better on this one than it does in the game, so pick it knowing that.
+[/list]
+
+Change any setting by hand and it shows "Custom".
+
+[img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229317-167900645.png[/img]
+
+[size=4][b]Install[/b][/size]
+
+Needs BepInEx 5. Extract the zip into "BepInEx\plugins" in your Silksong folder, so you end up with "BepInEx\plugins\SilksongStickTuning\SilksongStickTuning.dll".
+
+The settings are easiest to change in game with the Configuration Manager, and they apply right away. The file is "BepInEx\config\silksong.sticktuning.cfg". It shows up after the first launch with the mod installed.
+
+[size=4][b]Settings[/b][/size]
+
+The Images tab has a picture for each group.
+
+[list]
+[*]Dead zones for both sticks. Inner, outer, and round or per axis.
+[*]Direction thresholds. How strongly the stick has to point up, down, left or right before it counts.
+[*]Attack direction. Go by the thresholds like the game does, or by the angle the stick points at, with the angle and the tilt it takes. "Direction Memory" keeps up or down counting for a moment after the stick has left it, and "Facing Memory" does the same for left and right.
+[*]Button buffers. How long the game holds on to an attack, jump, double jump, dash, tool or Clawline press that came too early. "Attack Without Holding" lets a kept attack come out after you've let go of the button.
+[*]Snapback guard. For a moment after the stick leaves a side, the other side is ignored unless it's pushed most of the way over. A real turn goes straight through.
+[*]"Paste Settings" is a button that takes settings from the clipboard and applies them while the game runs. It reads a config or a link copied from the settings page.
+[*]"Show Stick Readout" puts what the game sees from the stick in the corner of the screen, for tuning the rest.
+[/list]
+
+[img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229322-123496038.png[/img]
+
+[img]https://staticdelivery.nexusmods.com/mods/8136/images/1550/1550-1797229323-822608412.png[/img]
+
+[size=4][b]Good to know[/b][/size]
+
+[list]
+[*]On the ground, down plus attack is still a side attack. That's the game's rule and the mod leaves it.
+[*]The d-pad and keyboard are left alone.
+[*]No hotkeys.
+[*]Tested on the Sea of Sorrow update with a DualSense Edge through Steam Input. I haven't tried other controllers, the d-pad or the keyboard yet.
+[*]If a game update moves something the mod hooks, that part turns itself off and says so in the BepInEx log. The rest keeps working.
+[/list]

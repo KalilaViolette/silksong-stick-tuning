@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stick Tuning">
+  <rect width="64" height="64" rx="15" fill="#191919"/>
+  <path fill="#338ced" d="M4 41A28 15 0 0 1 60 41L54 39C48 39 41 34.7 32 34.7S16 39 10 39Z"/>
+  <path fill="#e76624" d="M4 44L10 46C16 46 23 50.3 32 50.3S48 46 54 46L60 44A28 15 0 0 1 4 44Z"/>
+  <path fill="#fff" stroke="#191919" stroke-width="3.5" d="M14 42q3-6 11-8l6-15 14 4-5 13q6 2 8 7-17 6-34-1Z"/>
+  <g transform="translate(39 16) rotate(18)">
+    <path fill="#fff" stroke="#191919" stroke-width="3.5" d="M-19 0a19 10.5 0 1 1 38 0v3a19 11 0 0 1-38 0Z"/>
+    <ellipse rx="12.75" ry="5.25" fill="#191919"/>
+  </g>
+</svg>
